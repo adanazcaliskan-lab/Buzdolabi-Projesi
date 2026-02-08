@@ -1,0 +1,104 @@
+{
+  "tarifler": [
+    {
+      "id": 1,
+      "isim": "Probiyotik Yoğurt Kasesi",
+      "malzemeler": ["yogurt"],
+      "ek_malzemeler": ["yulaf", "yaban mersini", "bal"],
+      "aciklama": "Sağlıklı bir kahvaltı için yoğurdu yulaf ve meyvelerle karıştırın.",
+      "hazirlanma_suresi": "5 dakika",
+      "kalori": 180,
+      "kategori": "kahvalti"
+    },
+    {
+      "id": 2,
+      "isim": "Taze Peynirli Salata",
+      "malzemeler": ["beyaz_peynir"],
+      "ek_malzemeler": ["domates", "salatalık", "zeytinyağı"],
+      "aciklama": "Hafif ve besleyici bir öğle yemeği için ideal.",
+      "hazirlanma_suresi": "10 dakika",
+      "kalori": 220,
+      "kategori": "salata"
+    },
+    {
+      "id": 3,
+      "isim": "Süt Smoothie",
+      "malzemeler": ["sut"],
+      "ek_malzemeler": ["muz", "çilek", "bal"],
+      "aciklama": "Enerji dolu bir içecek için süt ve meyveleri blenderda karıştırın.",
+      "hazirlanma_suresi": "3 dakika",
+      "kalori": 150,
+      "kategori": "icecek"
+    },
+    {
+      "id": 4,
+      "isim": "Omlet",
+      "malzemeler": ["yumurta"],
+      "ek_malzemeler": ["peynir", "maydanoz", "domates"],
+      "aciklama": "Protein açısından zengin, doyurucu bir kahvaltı.",
+      "hazirlanma_suresi": "8 dakika",
+      "kalori": 280,
+      "kategori": "kahvalti"
+    },
+    {
+      "id": 5,
+      "isim": "Kremalı Makarna",
+      "malzemeler": ["krema"],
+      "ek_malzemeler": ["makarna", "parmesan", "sarımsak"],
+      "aciklama": "Hızlı ve lezzetli bir akşam yemeği seçeneği.",
+      "hazirlanma_suresi": "20 dakika",
+      "kalori": 450,
+      "kategori": "ana_yemek"
+    },
+    {
+      "id": 6,
+      "isim": "Tereyağlı Tost",
+      "malzemeler": ["tereyagi"],
+      "ek_malzemeler": ["ekmek", "peynir"],
+      "aciklama": "Klasik ve basit bir atıştırmalık.",
+      "hazirlanma_suresi": "5 dakika",
+      "kalori": 320,
+      "kategori": "atistirmalik"
+    },
+    {
+      "id": 7,
+      "isim": "Meyve Tabağı",
+      "malzemeler": ["elma", "portakal", "muz"],
+      "ek_malzemeler": ["bal", "nane"],
+      "aciklama": "Vitamin deposu taze meyve tabağı.",
+      "hazirlanma_suresi": "5 dakika",
+      "kalori": 120,
+      "kategori": "tatli"
+    },
+    {
+      "id": 8,
+      "isim": "Sebzeli Çorba",
+      "malzemeler": ["havuc", "patates", "kabak"],
+      "ek_malzemeler": ["et_suyu", "tuz", "karabiber"],
+      "aciklama": "Sıcacık ve besleyici bir çorba.",
+      "hazirlanma_suresi": "30 dakika",
+      "kalori": 180,
+      "kategori": "corba"
+    },
+    {
+      "id": 9,
+      "isim": "Ayran",
+      "malzemeler": ["yogurt"],
+      "ek_malzemeler": ["su", "tuz"],
+      "aciklama": "Geleneksel Türk içeceği, serinletici ve sağlıklı.",
+      "hazirlanma_suresi": "2 dakika",
+      "kalori": 60,
+      "kategori": "icecek"
+    },
+    {
+      "id": 10,
+      "isim": "Sandviç",
+      "malzemeler": ["jambon", "kasar_peyniri"],
+      "ek_malzemeler": ["ekmek", "marul", "domates"],
+      "aciklama": "Öğle yemeği için pratik ve doyurucu.",
+      "hazirlanma_suresi": "5 dakika",
+      "kalori": 350,
+      "kategori": "atistirmalik"
+    }
+  ]
+}

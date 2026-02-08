@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Akıllı Buzdolabı IoT Gıda Takip Sistemi - Son kullanma tarihlerini izleyin, akıllı tarif önerileri alın.">
+    <title>Akıllı Buzdolabı IoT Sistemi</title>
+    
+    <!-- Stil Dosyası -->
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <!-- Favicon (emoji tabanlı) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧊</text></svg>">
+</head>
+<body>
+    <!-- Ana Konteyner -->
+    <div class="ana-konteyner">
+        
+        <!-- Sistem Başlığı -->
+        <header class="sistem-baslik">
+            <h1>🧊 Akıllı Buzdolabı IoT Sistemi</h1>
+            <p class="alt-baslik">Gıda Takip ve Akıllı Öneri Platformu</p>
+        </header>
+        
+        <!-- Hoş Geldin Mesajı -->
+        <div id="hosgeldin-mesaji"></div>
+        
+        <!-- Buzdolabı Paneli (Sol) -->
+        <section id="buzdolabi-panel" class="panel">
+            <div class="panel-baslik">
+                <span class="ikon">🧊</span>
+                <h2>Buzdolabı Kontrol Paneli</h2>
+            </div>
+            
+            <div class="panel-icerik">
+                <!-- Perde Kontrol Alanı -->
+                <div class="perde-kontrol">
+                    <h3>🎚️ Işık Koruma Perdesi</h3>
+                    
+                    <div class="perde-gorsel-alan">
+                        <div id="perde-gorsel"></div>
+                    </div>
+                    
+                    <div id="perde-durum">Perde: Kapalı</div>
+                    
+                    <div class="perde-butonlar">
+                        <button id="perde-ac" class="buton buton-success">
+                            ☀️ Perdeyi Aç
+                        </button>
+                        <button id="perde-kapat" class="buton buton-primary" disabled>
+                            🌙 Perdeyi Kapat
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Kontrol Butonları -->
+                <div class="kontrol-butonlar">
+                    <button id="barkod-tara" class="buton buton-primary">
+                        📱 Barkod Tara
+                    </button>
+                    <button id="manuel-ekle" class="buton buton-warning">
+                        ✏️ Manuel Ekle
+                    </button>
+                    <button id="demo-yukle" class="buton buton-success">
+                        📦 Demo Verileri Yükle
+                    </button>
+                </div>
+                
+                <!-- İstatistik Alanı -->
+                <div id="istatistik-alani">
+                    <div class="istatistik-kart">
+                        <span class="istatistik-sayi">0</span>
+                        <span class="istatistik-etiket">Toplam Ürün</span>
+                    </div>
+                    <div class="istatistik-kart iyi">
+                        <span class="istatistik-sayi">0</span>
+                        <span class="istatistik-etiket">Sağlıklı</span>
+                    </div>
+                    <div class="istatistik-kart uyari">
+                        <span class="istatistik-sayi">0</span>
+                        <span class="istatistik-etiket">Kritik</span>
+                    </div>
+                    <div class="istatistik-kart tehlike">
+                        <span class="istatistik-sayi">0</span>
+                        <span class="istatistik-etiket">Tarihi Geçmiş</span>
+                    </div>
+                </div>
+                
+                <!-- Ürün Listesi -->
+                <div id="urun-listesi">
+                    <div class="bos-liste">
+                        <span class="ikon">📦</span>
+                        <p>Buzdolabınız boş</p>
+                        <p class="alt-metin">Ürün eklemek için barkod tarayın veya manuel ekleme yapın</p>
+                    </div>
+                </div>
+                
+                <!-- Uyarı Alanı -->
+                <div id="uyari-alani"></div>
+            </div>
+        </section>
+        
+        <!-- Mobil Panel (Sağ) -->
+        <section id="mobil-panel" class="panel">
+            <div class="panel-baslik">
+                <span class="ikon">📱</span>
+                <h2>Mobil Cihaz Simülasyonu</h2>
+                <span id="bildirim-sayisi">0</span>
+            </div>
+            
+            <div class="panel-icerik">
+                <!-- Bağlantı Durumu -->
+                <div id="baglanti-durumu">
+                    <span class="bagli">📶 Bağlanıyor...</span>
+                    <span class="alt-metin">Buzdolabı ile iletişim kuruluyor</span>
+                </div>
+                
+                <!-- Bildirimler -->
+                <div id="mobil-bildirimler">
+                    <div class="bos-bildirim">
+                        <span class="ikon">🔔</span>
+                        <p>Henüz bildirim yok</p>
+                    </div>
+                </div>
+                
+                <!-- Tarif Önerileri -->
+                <div id="mobil-tarifler"></div>
+            </div>
+        </section>
+        
+    </div>
+    
+    <!-- Manuel Ekleme Dialog -->
+    <div id="manuel-dialog" class="dialog-overlay">
+        <div class="dialog">
+            <h3>✏️ Manuel Ürün Ekle</h3>
+            
+            <div class="form-grup">
+                <label for="manuel-isim">Ürün Adı</label>
+                <input type="text" id="manuel-isim" placeholder="Örn: Süt, Peynir, Yumurta...">
+            </div>
+            
+            <div class="form-grup">
+                <label for="manuel-raf-omru">Raf Ömrü (Gün)</label>
+                <input type="number" id="manuel-raf-omru" placeholder="Örn: 7" min="1" max="365">
+            </div>
+            
+            <div class="dialog-butonlar">
+                <button class="buton buton-danger" onclick="document.getElementById('manuel-dialog').classList.remove('goster')">
+                    İptal
+                </button>
+                <button class="buton buton-success" onclick="buzdolabiArayuz.manuelUrunEkle(
+                    document.getElementById('manuel-isim').value,
+                    document.getElementById('manuel-raf-omru').value
+                )">
+                    ➕ Ekle
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- JavaScript Modülleri -->
+    <!-- Donanım Katmanı -->
+    <script src="js/hardware/barkod.js"></script>
+    <script src="js/hardware/perde.js"></script>
+    
+    <!-- Veri Katmanı -->
+    <script src="js/data/urunler.js"></script>
+    <script src="js/data/envanter.js"></script>
+    
+    <!-- Algoritma Katmanı -->
+    <script src="js/algorithms/tazelik.js"></script>
+    <script src="js/algorithms/tarif.js"></script>
+    
+    <!-- Arayüz Katmanı -->
+    <script src="js/ui/buzdolabi.js"></script>
+    <script src="js/ui/mobil.js"></script>
+    
+    <!-- Ana Uygulama -->
+    <script src="js/app.js"></script>
+</body>
+</html>
